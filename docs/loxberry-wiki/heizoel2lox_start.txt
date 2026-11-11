@@ -12,7 +12,7 @@
 ^ Quellcode | [[https://github.com/ricten/Heizoel2Lox|github.com/ricten/Heizoel2Lox]] (MIT-Lizenz) |
 ^ Beschreibung | Fragt die aktuellen Heizölpreise bei EsyOil und Heizöl24 (Deutschland, Österreich) ab und veröffentlicht den besten Preis je 100 Liter, den Gesamtpreis, Händler, Lieferfrist und mehr per MQTT. Über das LoxBerry-MQTT-Gateway gelangen die Werte an den Loxone Miniserver. Dazu Befehle aus Loxone (Preis für eine beliebige Menge, sofortiger Abruf), ab Werk gesperrt und mit Quittung. Ersatz für den ioBroker-Adapter heizoel. |
 ^ Sprachen | DE |
-^ Diskussion | FORUM-LINK-EINTRAGEN |
+^ Diskussion | https://www.loxforum.com/forum/projektforen/loxberry/plugins/495119-loxberry-plugin-heizoel2lox-%E2%80%93-heiz%C3%B6lpreise-per-mqtt-an-den-miniserver |
 
 ----
 
