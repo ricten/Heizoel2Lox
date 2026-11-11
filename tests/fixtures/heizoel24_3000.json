@@ -1,0 +1,89 @@
+{
+ "Items": [
+  {
+   "Id": 3308,
+   "Name": "DS EMOVA GmbH ",
+   "Rating": 93,
+   "RatingCount": 153,
+   "Amount": 3000,
+   "UnitPrice": 163.7678,
+   "TotalPrice": 4913.034000000001,
+   "NetUnitPrice": 137.62,
+   "TaxRate": 19,
+   "DeliveryPeriodDays": 20,
+   "IsShortDelivery": false,
+   "HasFixedRate": false
+  },
+  {
+   "Id": 956,
+   "Name": "Tiltmann",
+   "Rating": 96,
+   "RatingCount": 6164,
+   "Amount": 3000,
+   "UnitPrice": 164.12479999999996,
+   "TotalPrice": 4923.743999999999,
+   "NetUnitPrice": 137.92,
+   "TaxRate": 19,
+   "DeliveryPeriodDays": 20,
+   "IsShortDelivery": false,
+   "HasFixedRate": false
+  },
+  {
+   "Id": 3431,
+   "Name": "emweo GmbH",
+   "Rating": 95,
+   "RatingCount": 4443,
+   "Amount": 3000,
+   "UnitPrice": 165.80270000000002,
+   "TotalPrice": 4974.081,
+   "NetUnitPrice": 139.33,
+   "TaxRate": 19,
+   "DeliveryPeriodDays": 30,
+   "IsShortDelivery": false,
+   "HasFixedRate": false
+  },
+  {
+   "Id": 225,
+   "Name": "Axtrans GmbH & Co.KG",
+   "Rating": 98,
+   "RatingCount": 6879,
+   "Amount": 3000,
+   "UnitPrice": 165.81459999999998,
+   "TotalPrice": 4974.437999999999,
+   "NetUnitPrice": 139.34,
+   "TaxRate": 19,
+   "DeliveryPeriodDays": 40,
+   "IsShortDelivery": false,
+   "HasFixedRate": false
+  },
+  {
+   "Id": 3047,
+   "Name": "Regiotankservice e.K",
+   "Rating": 98,
+   "RatingCount": 1828,
+   "Amount": 3000,
+   "UnitPrice": 166.1597,
+   "TotalPrice": 4984.790999999999,
+   "NetUnitPrice": 139.63,
+   "TaxRate": 19,
+   "DeliveryPeriodDays": 30,
+   "IsShortDelivery": false,
+   "HasFixedRate": false
+  },
+  {
+   "Id": 2722,
+   "Name": "H. & B. Brinkschulte GmbH & Co. KG",
+   "Rating": 95,
+   "RatingCount": 128,
+   "Amount": 3000,
+   "UnitPrice": 169.813,
+   "TotalPrice": 5094.389999999999,
+   "NetUnitPrice": 142.7,
+   "TaxRate": 19,
+   "DeliveryPeriodDays": 18,
+   "IsShortDelivery": false,
+   "HasFixedRate": false
+  }
+ ],
+ "HasDefaultOffers": true
+}

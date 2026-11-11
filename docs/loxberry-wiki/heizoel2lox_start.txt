@@ -1,0 +1,173 @@
+====== Heizoel2Lox ======
+
+===== Plugin-Daten =====
+
+^ Autor | Rico Tengler |
+^ Logo | {{:plugins:heizoel2lox:heizoel2lox.png?64|Heizoel2Lox}} |
+^ Status | BETA |
+^ Version | 0.1.0 |
+^ Min. LB Version | 4.0.0.0 |
+^ Release Download | https://github.com/ricten/Heizoel2Lox/releases/latest/download/heizoel2lox.zip |
+^ Pre-Release Download | - |
+^ Quellcode | [[https://github.com/ricten/Heizoel2Lox|github.com/ricten/Heizoel2Lox]] (MIT-Lizenz) |
+^ Beschreibung | Fragt die aktuellen Heizölpreise bei EsyOil und Heizöl24 (Deutschland, Österreich) ab und veröffentlicht den besten Preis je 100 Liter, den Gesamtpreis, Händler, Lieferfrist und mehr per MQTT. Über das LoxBerry-MQTT-Gateway gelangen die Werte an den Loxone Miniserver. Dazu Befehle aus Loxone (Preis für eine beliebige Menge, sofortiger Abruf), ab Werk gesperrt und mit Quittung. Ersatz für den ioBroker-Adapter heizoel. |
+^ Sprachen | DE |
+^ Diskussion | FORUM-LINK-EINTRAGEN |
+
+----
+
+===== 1. Überblick =====
+
+**Heizoel2Lox** fragt die aktuellen **Heizölpreise** bei **EsyOil** (Vergleichsportal) und **Heizöl24** (Deutschland und Österreich) ab und stellt sie als **MQTT-Topics** auf dem MQTT-Broker des LoxBerry bereit. Das LoxBerry-MQTT-Gateway macht daraus **virtuelle Eingänge** für den Loxone Miniserver, etwa für „Heizöl jetzt günstig?“ oder die Erinnerung zum Nachbestellen. In der Gegenrichtung nimmt das Plugin **Befehle** aus Loxone an (Preis für eine beliebige Menge, sofortiger Abruf).
+
+  Preisportale (EsyOil, Heizöl24)  ->  Heizoel2Lox (LoxBerry)  ->  MQTT-Broker  ->  MQTT-Gateway  ->  Miniserver
+
+**Stand: Beta.** Die Abfragen sind mit den echten Portalen ausprobiert, die Auswertung ist gegen anonymisierte echte Antworten getestet. Beide Portale haben **keine offizielle Schnittstelle**: das Plugin nutzt ihre öffentlichen Preisrechner. Sie können sich ändern oder Abfragen begrenzen; das Plugin meldet das als Fehler (''heizoel/status/ok'' = 0) und behält die letzten Preise. Das Plugin ist nicht von EsyOil oder Heizöl24. Die Preise sind Angebote der Portale (brutto, in Euro); bestellt wird dort. Rückmeldungen sind ausdrücklich erwünscht.
+
+Eigenschaften:
+
+  * **Quellen:** EsyOil, Heizöl24 Deutschland, Heizöl24 Österreich, einzeln schaltbar
+  * Eine **Postleitzahl**, bis zu **sechs Mengen** (z. B. 1000 und 3000 Liter), Entladestellen und die Auswahlfelder von EsyOil (Sorte, Zahlungsart, Liefertermin, Schlauchlänge, Tankwagen)
+  * Je Quelle und Menge: **bester Preis je 100 Liter**, **Gesamtpreis**, Händler, Lieferfrist, Bewertung, Zahl der Angebote, Durchschnitts- und Höchstpreis
+  * ''bester/<menge>'' über alle aktiven Quellen, mit Angabe der Quelle
+  * **Befehle aus Loxone** (ab Werk gesperrt, mit Quittung): ''menge'' (Preis für eine beliebige Menge) und ''abruf'' (sofort alle Preise abrufen)
+  * Abfrage alle 30 bis 1440 Minuten (Standard 60), eine Anfrage nach der anderen; bei Fehlern wachsender Abstand, die letzten Preise bleiben stehen
+  * Veröffentlicht nur **Änderungen** (alle 5 Minuten alle Werte)
+  * MQTT-Broker des LoxBerry **oder eigener Broker**
+  * Lebenszeichen (''heizoel/status/ok'', ''zaehler'', ''ts''), Autostart, Watchdog, Healthcheck
+
+===== 2. Installation =====
+
+**Voraussetzung:** LoxBerry 4.0 mit **PHP 8.2 oder neuer** (mit curl und openssl) und Internetzugang. Das hat LoxBerry 4.0 auf Debian 13 (Trixie); auf Debian 11 und 12 ist meist PHP 7.4 aktiv, dann zuerst die Debian-Version anheben ([[https://wiki.loxberry.de/installation_von_loxberry/upgrade_distribution/start|Anleitung im LoxBerry-Wiki]]). Die Installation prüft das und bricht sonst mit einem Hinweis im Installationslog ab.
+
+  - ZIP von der Release-Seite herunterladen oder im LoxBerry-Shop installieren.
+  - LoxBerry → **Plugin-Verwaltung** → **Plugin installieren**. Die Installation startet den Dienst.
+  - Plugin **Heizoel2Lox** öffnen, Reiter **Einstellungen**: Postleitzahl, Menge(n) und Quelle(n) eintragen, speichern.
+  - Im **MQTT Gateway** das Abo ''heizoel/#'' eintragen (siehe 5.1). Der Reiter **MQTT** zeigt, ob es steht.
+  - Reiter **Test** → **Selbstprüfung** (fragt jede aktive Quelle einmal ab). Die Preise erscheinen im Reiter **Preise** und unter ''heizoel/<quelle>/<menge>/*''.
+
+==== 2.1 Update ====
+
+Als Update installieren. Konfiguration und Daten bleiben erhalten; neue Einstellungen ergänzt das Plugin automatisch mit Standardwerten.
+
+**Automatische Updates:** Heizoel2Lox liefert eine ''release.cfg'' im GitHub-Repository mit. Neue Installationen stehen in der Plugin-Verwaltung bei „Automatische Updates“ auf //Releases//: LoxBerry prüft täglich und installiert neuere Versionen selbst. Die Einstellung (//Aus//, //Benachrichtigen//, //Releases//) lässt sich in der Plugin-Verwaltung ändern.
+
+**Immer das neueste Release:** [[https://github.com/ricten/Heizoel2Lox/releases/latest/download/heizoel2lox.zip|heizoel2lox.zip]] (ZIP ohne Version im Dateinamen, zeigt immer auf die aktuelle Version).
+
+==== 2.2 Deinstallation ====
+
+Plugin entfernen. Dienst und RAM-Daten werden gelöscht.
+
+===== 3. Konfiguration (LoxBerry) =====
+
+Reiter: **Einstellungen · MQTT · Einbindung in Loxone · Preise · Test · Logdateien**. Änderungen wirken ohne Neustart; jeder Reiter speichert nur seine eigenen Einstellungen.
+
+==== 3.1 Einstellungen ====
+
+^ Einstellung ^ Standard ^ Beschreibung ^
+| Postleitzahl | leer | 4 (Österreich) oder 5 Ziffern der Lieferadresse; ohne Postleitzahl fragt das Plugin nichts ab |
+| Menge in Litern | 3000 | 500 bis 30000, mehrere mit Komma, höchstens sechs. Darunter liefert EsyOil keine Angebote |
+| Entladestellen | 1 | Zahl der Tanks, die an einer Adresse befüllt werden (1–9) |
+| Abfragen alle … Minuten | 60 | 30–1440 |
+| Quellen | EsyOil | EsyOil, Heizöl24 Deutschland, Heizöl24 Österreich |
+| Angaben für EsyOil | normal, EC-Karte, ohne Wunsch, 40 m, mit Anhänger | Sorte, Zahlungsart, Liefertermin, Schlauchlänge, Tankwagen; nur für EsyOil. Heizöl24 nutzt nur Postleitzahl, Menge und Entladestellen |
+| Befehle freigeben | aus | Erlaubt die Befehle ''menge'' und ''abruf'' aus Loxone |
+
+Der Preis gilt für genau diese Postleitzahl, Menge und Auswahl, brutto in Euro. Nach einer Änderung fragt der Dienst sofort neu ab.
+
+==== 3.2 MQTT-Broker (Reiter MQTT) ====
+
+Oben zeigt ein farbiges Feld das **Gateway-Abo** (grün ab einem passenden Abo, rot nur ohne Abo).
+
+^ Einstellung ^ Standard ^ Beschreibung ^
+| Eigenen MQTT-Broker verwenden | aus | Aus: Broker des LoxBerry (Zugangsdaten verwaltet LoxBerry) |
+| Host/IP, Port | - / 1883 | Eigener Broker (ohne TLS) |
+| Benutzer, Passwort | leer | Optional; das Passwort wird nie angezeigt oder geloggt |
+
+Mit eigenem Broker erreichen die Werte den Miniserver nur, wenn das MQTT-Gateway diesen Broker abonniert.
+
+==== 3.3 Preise, Test und Logdateien ====
+
+^ Seite ^ Wirkung ^
+| Preise | Die zehn günstigsten Angebote je Quelle und Menge (Händler, € je 100 l, Gesamtpreis, Lieferfrist, Bewertung); „Jetzt abrufen“ stößt einen Abruf an |
+| Test → Selbstprüfung | Einstellungen, PHP, je aktiver Quelle eine echte Abfrage (höchstens alle 30 Sekunden), Broker, Gateway-Abo, Dienst |
+| Test → Dienst neu starten | Beendet und startet den Dienst |
+| Logdateien | Die letzten Zeilen der Logdatei |
+
+Der Loglevel wird in der LoxBerry-Plugin-Verwaltung eingestellt.
+
+===== 4. MQTT-Topics (Referenz) =====
+
+Schema ''heizoel/<quelle>/<menge>/<wert>'', Zahlen mit Punkt ohne Einheit, Zustände 0/1, nicht retained. Preise brutto in Euro. ''<quelle>'' ist ''esyoil'', ''heizoel24_de'' oder ''heizoel24_at''; ''<menge>'' die Literzahl mit „l“ (''3000l'') oder ''dynamisch''. Die vollständige Liste steht im [[https://github.com/ricten/Heizoel2Lox/blob/main/docs/wiki/MQTT-Topics.md|Repository]] und im Plugin im Reiter //Einbindung in Loxone//.
+
+^ Topic ^ Bedeutung ^
+| ''…/preis_100l'', ''…/preis_gesamt'' | Preis des günstigsten Angebots je 100 Liter und für die ganze Menge |
+| ''…/anbieter'', ''…/lieferfrist_tage'', ''…/bewertung_prozent'' | Händler, Lieferfrist (Tage) und Bewertung (0–100) dieses Angebots |
+| ''…/angebote'', ''…/preis_mittel_100l'', ''…/preis_max_100l'' | Zahl der Angebote, Durchschnittspreis, höchster Preis |
+| ''…/ok'' | 1 = letzter Abruf in Ordnung (bei 0 bleiben die letzten Preise stehen) |
+| ''…/abruf_ts'' | Zeitstempel des letzten erfolgreichen Abrufs |
+| ''heizoel/bester/<menge>/preis_100l'', ''preis_gesamt'', ''anbieter'', ''quelle'', ''lieferfrist_tage'' | günstigstes Angebot über alle aktiven Quellen |
+| ''heizoel/dynamisch/menge_l'' | die per Befehl gesetzte Menge |
+| ''heizoel/status/ok'' | 1 = alle Abrufe in Ordnung (eine ausgefallene Quelle oder unvollständige Einstellungen ergeben 0); der Broker setzt 0, wenn der Dienst abbricht |
+| ''heizoel/status/zaehler'' | Lebenszeichen 0–999, zählt alle 10 s |
+| ''heizoel/status/ts'' | Zeitstempel des letzten Lebenszeichens |
+| ''heizoel/befehl/<befehl>'' | Eingang für Befehle (siehe 5.3), Quittung unter ''…/quittung'' |
+
+===== 5. Miniserver Anbindung =====
+
+==== 5.1 MQTT-Gateway ====
+
+Das Abonnement ''heizoel/#'' trägt das Plugin nur beim **Gateway V1** selbst ein. Das **Gateway V2** liest die Abo-Datei von Plugins nicht: Dort ''heizoel/#'' **von Hand** im MQTT Gateway unter Abonnements eintragen (das Plugin prüft es im Reiter MQTT). ''heizoel/status/ok'' und ''heizoel/status/zaehler'' im Gateway auf **No Cache** stellen.
+
+==== 5.2 Virtuelle Eingänge ====
+
+Das Gateway ersetzt ''/'' durch ''_'': ''heizoel/esyoil/3000l/preis_100l'' wird zu ''heizoel_esyoil_3000l_preis_100l''. Die Tabelle aller Eingänge zeigt das Plugin im Reiter //Einbindung in Loxone//.
+
+^ Eingang ^ Bedeutung ^
+| ''heizoel_bester_3000l_preis_100l'' | günstigster Preis je 100 l über alle Quellen |
+| ''heizoel_bester_3000l_preis_gesamt'' | Gesamtpreis dieses Angebots |
+| ''heizoel_bester_3000l_anbieter'', ''…_quelle'' | Händler und Quelle, als **virtueller Texteingang** anlegen |
+| ''heizoel_esyoil_3000l_preis_100l'' | günstigster Preis bei EsyOil |
+| ''heizoel_esyoil_3000l_ok'' | 1 = Abruf in Ordnung |
+| ''heizoel_status_ok'' | 1 = alle Abrufe in Ordnung |
+| ''heizoel_status_zaehler'' | Lebenszeichen für die Ausfallerkennung |
+
+Preise ändern sich nur wenige Male am Tag; ein Abruf pro Stunde genügt. Keine Leerzeichen in Namen verwenden.
+
+==== 5.3 Befehle ====
+
+Ab Werk gesperrt, im Reiter //Einstellungen// freizugeben. Virtueller Ausgang: Adresse ''/dev/udp/<LoxBerry-IP>/<UDP-Port>'' (Standard 11884, steht im Plugin im Reiter „Einbindung in Loxone“), Befehl bei EIN ''publish heizoel/befehl/<befehl> <wert>'' (ohne HTTP-Header/Body).
+
+^ Befehl ^ Wert ^ Wirkung ^
+| ''menge'' | 500–30000 | Preise zusätzlich für diese Menge in Litern abfragen (Topics unter ''…/dynamisch/'', ''bester/dynamisch/'' und ''heizoel/dynamisch/menge_l''); bleibt über Neustarts erhalten; höchstens alle 30 Sekunden |
+| ''abruf'' | 1 | alle Preise sofort abrufen; höchstens alle 5 Minuten |
+
+**Quittung:** Unter ''heizoel/befehl/<befehl>/quittung'' meldet das Plugin zuerst ''angenommen'' und dann ''ausgefuehrt'' oder ''abgelehnt: <Grund>''. Gründe: gesperrt, ungültiger Wert, zu schnell, Einstellungen unvollständig, oder der Fehler der Quelle. Beide Befehle ändern nichts an einem Gerät; sie lösen nur Preisabfragen aus.
+
+===== 6. Tipps & Tricks =====
+
+  * Für einen Preisvergleich über die Zeit den Eingang ''…_bester_3000l_preis_100l'' in Loxone mit einem Statistikbaustein aufzeichnen und bei einem Preis unter dem Durchschnitt eine Meldung senden.
+  * ''heizoel_status_zaehler'' im Miniserver überwachen: bleibt er stehen, läuft der Dienst nicht mehr.
+  * Die Preise gelten nur für die Angaben im Plugin. Wer eine andere Menge wissen will, nutzt den Befehl ''menge'' (z. B. den Tankinhalt, der in Loxone fehlt).
+  * Die Portale nicht zu oft abfragen: ein Abruf pro Stunde genügt, das Plugin erlaubt höchstens alle 30 Minuten.
+
+===== 7. FAQ / Troubleshooting =====
+
+^ Symptom ^ Ursache / Lösung ^
+| Installation bricht ab: „Dieses Plugin braucht PHP 8.2 oder neuer …“ | Auf dem LoxBerry läuft ein älteres PHP oder curl/openssl fehlen. Debian-Upgrade siehe [[https://wiki.loxberry.de/installation_von_loxberry/upgrade_distribution/start|Anleitung im LoxBerry-Wiki]] |
+| „Keine gültige Postleitzahl eingetragen“ | Einstellungen vervollständigen; ohne sie fragt das Plugin nichts ab, ''status/ok'' = 0 |
+| „Das Portal hat für diese Angaben keine Angebote“ | Postleitzahl, Menge und Lieferoptionen prüfen; EsyOil braucht mindestens etwa 500 Liter; Heizöl24 Österreich nur mit österreichischer Postleitzahl |
+| „Das Portal meldet zu viele Anfragen (HTTP 429)“ | Abfrageintervall erhöhen; das Plugin wartet dann von selbst länger |
+| „Serverfehler“ / „Zeitüberschreitung“ | Das Portal ist gestört; das Plugin versucht es mit wachsendem Abstand erneut, die letzten Preise bleiben stehen |
+| „Name des Portals lässt sich nicht auflösen“ / „Verbindung nicht möglich“ | Der LoxBerry hat keinen Internetzugang oder DNS |
+| „Unverständliche Antwort“ / „unbekanntes Format“ | Das Portal hat seinen Preisrechner geändert; bitte ein Issue im Repository anlegen |
+| Keine Werte in Loxone, aber in MQTT | Gateway V2: Abo ''heizoel/#'' von Hand eintragen |
+| Preis weicht vom Portal im Browser ab | Der Preis gilt für die Angaben im Plugin; Heizöl24 wird mit Standardauswahl abgefragt |
+| In ''start-error.log'' steht einmal „log_db_queryid: Could not find database entry“ | Harmlos: Beim allerersten Start kennt die LoxBerry-Logbibliothek die neue Logdatei noch nicht |
+
+Weitere Hinweise: [[https://github.com/ricten/Heizoel2Lox/blob/main/docs/wiki/Fehlersuche.md|Fehlersuche im Repository]].
+
+===== 8. Changelog =====
+
+^ Version ^ Änderung ^
+| 0.1.0 | Erste Version (Beta): Preise von EsyOil und Heizöl24 (DE, AT) für bis zu sechs Mengen, bester Preis je Quelle und über alle Quellen, Befehle ''menge'' und ''abruf'' (ab Werk gesperrt, mit Quittung), PHP-Prüfung bei Installation und Update, automatische Updates, Weboberfläche im LoxBerry Design System |

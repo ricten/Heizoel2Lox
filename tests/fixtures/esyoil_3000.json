@@ -1,0 +1,269 @@
+{
+ "data": [
+  {
+   "pricing": {
+    "common": {
+     "isDeliveryChargeIncluded": true,
+     "isDeliveryChargeActive": false,
+     "deliveryChargeName": "GGVS",
+     "deliveryChargePrice": 0
+    },
+    "_100L": {
+     "netto": 137.81,
+     "deliveryCharge": 0,
+     "vatMonetary": 26.18,
+     "brutto": 163.99
+    },
+    "total": {
+     "netto": 4134.3,
+     "deliveryCharge": 0,
+     "vatMonetary": 785.52,
+     "brutto": 4919.82
+    }
+   },
+   "delivery": {
+    "date": "2026-12-02T22:07:39.409Z",
+    "durationDays": 15,
+    "type": "normal"
+   },
+   "dealer": {
+    "name": "Kann Mineralölhandel und Transporte GmbH",
+    "shortName": "Kann Mineralölhandel",
+    "rating": {
+     "averageRating": 4.8847730443180595,
+     "countRating": 9319
+    },
+    "address": {
+     "city": "Pulheim",
+     "country": "DE"
+    }
+   },
+   "labels": {
+    "isBestPrice": true,
+    "isFastestDelivery": false
+   }
+  },
+  {
+   "pricing": {
+    "common": {
+     "isDeliveryChargeIncluded": true,
+     "isDeliveryChargeActive": false,
+     "deliveryChargeName": "GGVS",
+     "deliveryChargePrice": 0
+    },
+    "_100L": {
+     "netto": 137.81,
+     "deliveryCharge": 0,
+     "vatMonetary": 26.18,
+     "brutto": 163.99
+    },
+    "total": {
+     "netto": 4134.3,
+     "deliveryCharge": 0,
+     "vatMonetary": 785.52,
+     "brutto": 4919.82
+    }
+   },
+   "delivery": {
+    "date": "2027-01-12T22:07:39.410Z",
+    "durationDays": 40,
+    "type": "normal"
+   },
+   "dealer": {
+    "name": "Petrobul Inh. Oliver Löhrer",
+    "shortName": "Petrobul",
+    "rating": {
+     "averageRating": 4.787194412107102,
+     "countRating": 6013
+    },
+    "address": {
+     "city": "Hürth",
+     "country": "DE"
+    }
+   },
+   "labels": {
+    "isBestPrice": false,
+    "isFastestDelivery": false
+   }
+  },
+  {
+   "pricing": {
+    "common": {
+     "isDeliveryChargeIncluded": true,
+     "isDeliveryChargeActive": false,
+     "deliveryChargeName": "GGVS",
+     "deliveryChargePrice": 0
+    },
+    "_100L": {
+     "netto": 137.81,
+     "deliveryCharge": 0,
+     "vatMonetary": 26.18,
+     "brutto": 163.99
+    },
+    "total": {
+     "netto": 4134.3,
+     "deliveryCharge": 0,
+     "vatMonetary": 785.52,
+     "brutto": 4919.82
+    }
+   },
+   "delivery": {
+    "date": "2027-02-09T22:07:39.413Z",
+    "durationDays": 60,
+    "type": "normal"
+   },
+   "dealer": {
+    "name": "Oil Energy24 GmbH",
+    "shortName": "Oil Energy24",
+    "rating": {
+     "averageRating": 4.910790144435004,
+     "countRating": 1177
+    },
+    "address": {
+     "city": "Leverkusen",
+     "country": "DE"
+    }
+   },
+   "labels": {
+    "isBestPrice": false,
+    "isFastestDelivery": false
+   }
+  },
+  {
+   "pricing": {
+    "common": {
+     "isDeliveryChargeIncluded": true,
+     "isDeliveryChargeActive": true,
+     "deliveryChargeName": "Gefahrengut- und Logistikaufschlag",
+     "deliveryChargePrice": 49.5
+    },
+    "_100L": {
+     "netto": 138.24,
+     "deliveryCharge": 1.65,
+     "vatMonetary": 26.27,
+     "brutto": 164.51
+    },
+    "total": {
+     "netto": 4147.2,
+     "deliveryCharge": 49.5,
+     "vatMonetary": 787.97,
+     "brutto": 4935.17
+    }
+   },
+   "delivery": {
+    "date": "2026-12-23T22:07:39.417Z",
+    "durationDays": 30,
+    "type": "normal"
+   },
+   "dealer": {
+    "name": "emweo GmbH",
+    "shortName": "emweo GmbH",
+    "rating": {
+     "averageRating": 0,
+     "countRating": 0
+    },
+    "address": {
+     "city": "Hamburg",
+     "country": "DE"
+    }
+   },
+   "labels": {
+    "isBestPrice": false,
+    "isFastestDelivery": false
+   }
+  },
+  {
+   "pricing": {
+    "common": {
+     "isDeliveryChargeIncluded": true,
+     "isDeliveryChargeActive": true,
+     "deliveryChargeName": "GGVS",
+     "deliveryChargePrice": 59.4
+    },
+    "_100L": {
+     "netto": 138.72,
+     "deliveryCharge": 1.98,
+     "vatMonetary": 26.36,
+     "brutto": 165.08
+    },
+    "total": {
+     "netto": 4161.6,
+     "deliveryCharge": 59.4,
+     "vatMonetary": 790.7,
+     "brutto": 4952.3
+    }
+   },
+   "delivery": {
+    "date": "2026-12-09T22:07:39.419Z",
+    "durationDays": 20,
+    "type": "normal"
+   },
+   "dealer": {
+    "name": "DS EMOVA GmbH",
+    "shortName": "DS EMOVA GmbH",
+    "rating": {
+     "averageRating": 4.955223880597015,
+     "countRating": 67
+    },
+    "address": {
+     "city": "Garching bei München ",
+     "country": "DE"
+    }
+   },
+   "labels": {
+    "isBestPrice": false,
+    "isFastestDelivery": false
+   }
+  },
+  {
+   "pricing": {
+    "common": {
+     "isDeliveryChargeIncluded": true,
+     "isDeliveryChargeActive": true,
+     "deliveryChargeName": "GGVS",
+     "deliveryChargePrice": 59.4
+    },
+    "_100L": {
+     "netto": 139.02,
+     "deliveryCharge": 1.98,
+     "vatMonetary": 26.41,
+     "brutto": 165.43
+    },
+    "total": {
+     "netto": 4170.6,
+     "deliveryCharge": 59.4,
+     "vatMonetary": 792.41,
+     "brutto": 4963.01
+    }
+   },
+   "delivery": {
+    "date": "2026-12-09T22:07:39.420Z",
+    "durationDays": 20,
+    "type": "normal"
+   },
+   "dealer": {
+    "name": "Tiltmann, eine Marke der DS EMOVA GmbH",
+    "shortName": "Tiltmann",
+    "rating": {
+     "averageRating": 4.7433865814696485,
+     "countRating": 6260
+    },
+    "address": {
+     "city": "Garching bei München ",
+     "country": "DE"
+    }
+   },
+   "labels": {
+    "isBestPrice": false,
+    "isFastestDelivery": false
+   }
+  }
+ ],
+ "meta": {
+  "_vatRate": 1.19,
+  "_request": {
+   "zipcode": "00000",
+   "amount": 3000
+  }
+ }
+}
