@@ -472,7 +472,7 @@ foreach (new RecursiveIteratorIterator(new RecursiveDirectoryIterator($root . '/
         $typisiert[] = $f->getFilename();
     }
 }
-check('Keine typisierten Klassenkonstanten (erst ab PHP 8.3, das Plugin laeuft ab PHP 8.2)', $typisiert, []);
+check('Keine typisierten Klassenkonstanten (erst ab PHP 8.3, das Plugin laeuft ab PHP 7.4)', $typisiert, []);
 $alles = '';
 foreach (new RecursiveIteratorIterator(new RecursiveDirectoryIterator($root, FilesystemIterator::SKIP_DOTS)) as $f) {
     $p = $f->getPathname();

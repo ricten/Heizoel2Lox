@@ -4,7 +4,7 @@ Zuerst im Plugin den Reiter **Test**: *Selbstprüfung* zeigt, was funktioniert (
 
 | Symptom | Ursache / Lösung |
 |---|---|
-| Installation bricht ab: „Dieses Plugin braucht PHP 8.2 oder neuer …“ | Auf dem LoxBerry läuft ein älteres PHP (auf Debian 11/12 meist 7.4) oder curl/openssl fehlen. Debian-Upgrade siehe [Anleitung im LoxBerry-Wiki](https://wiki.loxberry.de/installation_von_loxberry/upgrade_distribution/start) |
+| Installation bricht ab: „Dieses Plugin braucht PHP 7.4 oder neuer …“ | Auf dem LoxBerry läuft ein älteres PHP (unter 7.4) oder curl/openssl fehlen. Debian-Upgrade siehe [Anleitung im LoxBerry-Wiki](https://wiki.loxberry.de/installation_von_loxberry/upgrade_distribution/start) |
 | „Keine gültige Postleitzahl eingetragen“ / „Keine Preisquelle aktiviert“ | Einstellungen vervollständigen; ohne sie fragt das Plugin nichts ab, `status/ok` = 0 |
 | „Das Portal hat für diese Angaben keine Angebote“ | Postleitzahl, Menge oder Lieferoptionen prüfen. EsyOil braucht mindestens etwa 500 Liter; nicht jede Auswahl (z. B. „2 Wochentage Express“) wird überall angeboten. Heizöl24 Österreich nur mit österreichischer Postleitzahl |
 | „Das Portal meldet zu viele Anfragen (HTTP 429)“ | Abfrageintervall erhöhen. Das Plugin wartet in diesem Fall von selbst länger |

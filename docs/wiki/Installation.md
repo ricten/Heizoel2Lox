@@ -13,7 +13,7 @@ Ergebnis: `heizoel2lox-<version>.zip` und ein gleiches `heizoel2lox.zip` ohne Ve
 ## Auf dem LoxBerry installieren
 
 1. LoxBerry-Oberfläche → **Plugin-Verwaltung** → **Plugin installieren**.
-2. ZIP hochladen und installieren. Vorher prüft die Installation, ob PHP 8.2 oder neuer mit curl und openssl da ist; sonst bricht sie mit einer Meldung im Installationslog ab. Die Installation startet den Dienst.
+2. ZIP hochladen und installieren. Vorher prüft die Installation, ob PHP 7.4 oder neuer mit curl und openssl da ist; sonst bricht sie mit einer Meldung im Installationslog ab. Die Installation startet den Dienst.
 3. Plugin **Heizoel2Lox** öffnen, Reiter **Einstellungen**: Postleitzahl, Menge(n) und Quelle(n) eintragen, **Speichern** (siehe [Konfiguration](Konfiguration.md)).
 4. Im **MQTT Gateway** das Abo `heizoel/#` eintragen: Beim Gateway V1 macht das die Abo-Datei des Plugins, beim **Gateway V2** muss es von Hand unter „Abonnements“ stehen. Der Reiter **MQTT** zeigt, ob es steht.
 5. Reiter **Test** → **Selbstprüfung**: fragt jede aktive Quelle einmal ab.

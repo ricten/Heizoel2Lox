@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../../common/php/Util.php';    // Rueckfaelle fuer PHP 7.4 (str_contains usw.)
 /**
  * Fake-Preisportale fuer die Tests: ein kleiner HTTP-Server (ohne TLS) auf 127.0.0.1.
  * Aufruf: php fake_portale.php <port> <verzeichnis>     (schreibt <verzeichnis>/portale.log, liest <verzeichnis>/portale.ctl)

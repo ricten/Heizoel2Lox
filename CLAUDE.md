@@ -8,7 +8,7 @@ Ergänzt die Regeln im übergeordneten Ordner (`../CLAUDE.md`, `../README.md`); 
 - Es gibt keine Zugangsdaten außer dem optionalen eigenen MQTT-Broker. Die Postleitzahl ist kein Geheimnis, soll aber in Tests, Doku und Fixtures nur als neutrale Beispiele (50667, 1010) vorkommen, nie die echte Adresse eines Nutzers.
 - Befehle (`menge`, `abruf`) sind ab Werk gesperrt und ändern nichts an einem Gerät; sie lösen nur Abfragen aus.
 - Fixtures (`tests/fixtures/`) sind anonymisierte Antworten der Portale (ohne IP des Anfragers, Kontaktdaten, Tokens). Neue Fixtures nur so ablegen.
-- Läuft ab PHP 8.2 (keine typisierten Klassenkonstanten, siehe `../CLAUDE.md`). curl und openssl müssen geladen sein; `preinstall.sh` und `preupgrade.sh` prüfen das.
+- Läuft ab PHP 7.4 (keine PHP-8-Syntax, siehe `../CLAUDE.md`). curl und openssl müssen geladen sein; `preinstall.sh` und `preupgrade.sh` prüfen das.
 - Tests: `php tests/run.php` (unter Windows ohne php.ini: `php -d extension_dir=<php>/ext -d extension=curl -d extension=openssl -d extension=mbstring tests/run.php`); der Fake-Server (`tests/fake_portale.php`) liefert die Fixtures; `bash tests/test_phpcheck.sh` prüft die PHP-Prüfung der Installation.
 - Release-Ablauf: Commit ohne `release.cfg`, Push, Tag `vX.Y.Z`, `gh release create` mit beiden ZIPs (`heizoel2lox-X.Y.Z.zip` und `heizoel2lox.zip`), danach `bash build.sh release-cfg`, committen, pushen. **`release.cfg` nur nach Rücksprache mit Rico anlegen oder ändern**: sie löst bei allen Installationen mit aktivierten Auto-Updates sofort ein Update aus.
 - Logos und Icons nicht eigenmächtig ändern.

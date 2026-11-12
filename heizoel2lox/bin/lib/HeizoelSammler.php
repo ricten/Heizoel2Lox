@@ -32,8 +32,13 @@ final class HeizoelSammler
     private bool $konfigGeaendert = true;
     private string $signatur = '';
 
-    public function __construct(private readonly Logger $log, private readonly ?string $dynamischDatei = null)
+    private Logger $log;
+    private ?string $dynamischDatei;
+
+    public function __construct(Logger $log, ?string $dynamischDatei = null)
     {
+        $this->log = $log;
+        $this->dynamischDatei = $dynamischDatei;
         if ($dynamischDatei !== null) {
             $d = Util::jsonLoad($dynamischDatei);
             $m = (int)($d['menge'] ?? 0);

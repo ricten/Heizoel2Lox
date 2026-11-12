@@ -38,7 +38,7 @@ Eigenschaften:
 
 ===== 2. Installation =====
 
-**Voraussetzung:** LoxBerry 4.0 mit **PHP 8.2 oder neuer** (mit curl und openssl) und Internetzugang. Das hat LoxBerry 4.0 auf Debian 13 (Trixie); auf Debian 11 und 12 ist meist PHP 7.4 aktiv, dann zuerst die Debian-Version anheben ([[https://wiki.loxberry.de/installation_von_loxberry/upgrade_distribution/start|Anleitung im LoxBerry-Wiki]]). Die Installation prüft das und bricht sonst mit einem Hinweis im Installationslog ab.
+**Voraussetzung:** LoxBerry 4.0 mit **PHP 7.4 oder neuer** (mit curl und openssl) und Internetzugang. Das bringt LoxBerry 4.0 auf Debian 11, 12 und 13 mit (PHP 7.4 bis 8.4). Die Installation prüft das und bricht sonst mit einem Hinweis im Installationslog ab.
 
   - ZIP von der Release-Seite herunterladen oder im LoxBerry-Shop installieren.
   - LoxBerry → **Plugin-Verwaltung** → **Plugin installieren**. Die Installation startet den Dienst.
@@ -154,7 +154,7 @@ Ab Werk gesperrt, im Reiter //Einstellungen// freizugeben. Virtueller Ausgang: A
 ===== 7. FAQ / Troubleshooting =====
 
 ^ Symptom ^ Ursache / Lösung ^
-| Installation bricht ab: „Dieses Plugin braucht PHP 8.2 oder neuer …“ | Auf dem LoxBerry läuft ein älteres PHP oder curl/openssl fehlen. Debian-Upgrade siehe [[https://wiki.loxberry.de/installation_von_loxberry/upgrade_distribution/start|Anleitung im LoxBerry-Wiki]] |
+| Installation bricht ab: „Dieses Plugin braucht PHP 7.4 oder neuer …“ | Auf dem LoxBerry läuft ein älteres PHP (unter 7.4) oder curl/openssl fehlen. Debian-Upgrade siehe [[https://wiki.loxberry.de/installation_von_loxberry/upgrade_distribution/start|Anleitung im LoxBerry-Wiki]] |
 | „Keine gültige Postleitzahl eingetragen“ | Einstellungen vervollständigen; ohne sie fragt das Plugin nichts ab, ''status/ok'' = 0 |
 | „Das Portal hat für diese Angaben keine Angebote“ | Postleitzahl, Menge und Lieferoptionen prüfen; EsyOil braucht mindestens etwa 500 Liter; Heizöl24 Österreich nur mit österreichischer Postleitzahl |
 | „Das Portal meldet zu viele Anfragen (HTTP 429)“ | Abfrageintervall erhöhen; das Plugin wartet dann von selbst länger |
@@ -170,4 +170,5 @@ Weitere Hinweise: [[https://github.com/ricten/Heizoel2Lox/blob/main/docs/wiki/Fe
 ===== 8. Changelog =====
 
 ^ Version ^ Änderung ^
+| 0.1.1 | Läuft auch mit PHP 7.4 (Debian 11/12); Installation verlangt mindestens PHP 7.4 (bisher 8.2) |
 | 0.1.0 | Erste Version (Beta): Preise von EsyOil und Heizöl24 (DE, AT) für bis zu sechs Mengen, bester Preis je Quelle und über alle Quellen, Befehle ''menge'' und ''abruf'' (ab Werk gesperrt, mit Quittung), PHP-Prüfung bei Installation und Update, automatische Updates, Weboberfläche im LoxBerry Design System |

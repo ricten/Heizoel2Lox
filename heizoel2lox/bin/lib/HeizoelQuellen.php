@@ -22,12 +22,8 @@ final class HeizoelQuellen
         if (!empty($dev[$quelle])) {
             return (string)$dev[$quelle];
         }
-        return match ($quelle) {
-            'esyoil' => self::ESY_URL,
-            'heizoel24_de' => self::H24_URL_DE,
-            'heizoel24_at' => self::H24_URL_AT,
-            default => '',
-        };
+        $urls = ['esyoil' => self::ESY_URL, 'heizoel24_de' => self::H24_URL_DE, 'heizoel24_at' => self::H24_URL_AT];
+        return $urls[$quelle] ?? '';
     }
 
     /**

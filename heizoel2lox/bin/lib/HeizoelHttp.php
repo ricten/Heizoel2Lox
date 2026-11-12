@@ -63,12 +63,18 @@ final class HeizoelHttp
     private static function fehlertext(int $errno, string $msg): string
     {
         // libcurl-Fehlernummern: 28 Zeitueberschreitung, 6 Name nicht aufloesbar, 7 keine Verbindung, 35/51/58/59/60/77/82/83 TLS und Zertifikat
-        return match (true) {
-            $errno === 28 => 'Zeitüberschreitung: das Portal antwortet nicht',
-            $errno === 6 => 'Der Name des Portals lässt sich nicht auflösen (Internet und DNS des LoxBerry prüfen)',
-            $errno === 7 => 'Verbindung zum Portal nicht möglich (Internet prüfen)',
-            in_array($errno, [35, 51, 58, 59, 60, 77, 82, 83], true) => 'TLS-Verbindung zum Portal fehlgeschlagen (Zertifikat oder Systemzeit prüfen)',
-            default => 'Verbindung zum Portal fehlgeschlagen' . ($msg !== '' ? ' (' . preg_replace('/[^ -~]/', '', $msg) . ')' : ''),
-        };
+        if ($errno === 28) {
+            return 'Zeitüberschreitung: das Portal antwortet nicht';
+        }
+        if ($errno === 6) {
+            return 'Der Name des Portals lässt sich nicht auflösen (Internet und DNS des LoxBerry prüfen)';
+        }
+        if ($errno === 7) {
+            return 'Verbindung zum Portal nicht möglich (Internet prüfen)';
+        }
+        if (in_array($errno, [35, 51, 58, 59, 60, 77, 82, 83], true)) {
+            return 'TLS-Verbindung zum Portal fehlgeschlagen (Zertifikat oder Systemzeit prüfen)';
+        }
+        return 'Verbindung zum Portal fehlgeschlagen' . ($msg !== '' ? ' (' . preg_replace('/[^ -~]/', '', $msg) . ')' : '');
     }
 }

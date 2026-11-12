@@ -39,7 +39,7 @@ Siehe [SPEZIFIKATION.md](../../SPEZIFIKATION.md). Es gibt keine offizielle Dokum
 
 ## Regeln
 
-Siehe [CLAUDE.md](../../CLAUDE.md) und die übergeordneten Konventionen: Topics `<plugin>/<gerät>/<wert>`, keine Leerzeichen, Zahlen mit Punkt, Zustände 0/1, `status/ok|zaehler|ts`, Befehle ab Werk gesperrt und mit Quittung, Läuft ab PHP 8.2.
+Siehe [CLAUDE.md](../../CLAUDE.md) und die übergeordneten Konventionen: Topics `<plugin>/<gerät>/<wert>`, keine Leerzeichen, Zahlen mit Punkt, Zustände 0/1, `status/ok|zaehler|ts`, Befehle ab Werk gesperrt und mit Quittung, Läuft ab PHP 7.4.
 
 ## Release
 
