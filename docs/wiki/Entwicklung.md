@@ -43,6 +43,6 @@ Siehe [CLAUDE.md](../../CLAUDE.md) und die übergeordneten Konventionen: Topics 
 
 ## Release
 
-1. Version in `heizoel2lox/plugin.cfg` und `heizoel2lox/bin/lib/AppVersion.php` anheben, `CHANGELOG.md` ergänzen, Tests laufen lassen (auch mit PHP 8.2).
+1. Version in `heizoel2lox/plugin.cfg` und `heizoel2lox/bin/lib/AppVersion.php` anheben, `CHANGELOG.md` ergänzen, Tests mit PHP 7.4, 8.2, 8.3 und 8.4 laufen lassen.
 2. Commit ohne `release.cfg`, Push, Tag `vX.Y.Z`, `gh release create` mit `heizoel2lox-X.Y.Z.zip` **und** `heizoel2lox.zip`.
 3. Danach `bash build.sh release-cfg`, `release.cfg` committen und pushen (löst bei Installationen mit Auto-Updates das Update aus; nur nach Rücksprache).
