@@ -60,7 +60,7 @@ Plugin entfernen. Dienst und RAM-Daten werden gelöscht.
 
 ===== 3. Konfiguration (LoxBerry) =====
 
-Reiter: **Einstellungen · MQTT · Einbindung in Loxone · Preise · Test · Logdateien**. Änderungen wirken ohne Neustart; jeder Reiter speichert nur seine eigenen Einstellungen.
+Reiter: **Einstellungen · MQTT · Einbindung in Loxone · Preise · Test · Logdateien**. Änderungen wirken ohne Neustart; jeder Reiter speichert nur seine eigenen Einstellungen. Nach Speichern, Abrufen oder Neustart lässt sich die Seite gefahrlos neu laden (das Formular wird nicht noch einmal gesendet).
 
 ==== 3.1 Einstellungen ====
 
@@ -89,8 +89,9 @@ Mit eigenem Broker erreichen die Werte den Miniserver nur, wenn das MQTT-Gateway
 ==== 3.3 Preise, Test und Logdateien ====
 
 ^ Seite ^ Wirkung ^
-| Preise | Die zehn günstigsten Angebote je Quelle und Menge (Händler, € je 100 l, Gesamtpreis, Lieferfrist, Bewertung); „Jetzt abrufen“ stößt einen Abruf an und zeigt danach die neuen Preise |
+| Preise | Die zehn günstigsten Angebote je Quelle und Menge (Händler, € je 100 l, Gesamtpreis, Lieferfrist, Bewertung); „Jetzt abrufen“ stößt einen Abruf an, wartet bis zum Ende der Runde (höchstens 30 s) und zeigt dann die neuen Preise |
 | Test → Selbstprüfung | Einstellungen, PHP, je aktiver Quelle eine echte Abfrage (höchstens alle 30 Sekunden), Broker, Gateway-Abo, Dienst |
+| Test → Jetzt abrufen (Dienst) | Wie „Jetzt abrufen“, danach zeigt die Seite den Reiter Preise |
 | Test → Dienst neu starten | Beendet und startet den Dienst |
 | Logdateien | Die letzten Zeilen der Logdatei |
 
