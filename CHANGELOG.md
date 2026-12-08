@@ -2,6 +2,11 @@
 
 Alle Änderungen an diesem Plugin. Schema: MAJOR.MINOR.PATCH.
 
+## [0.1.2] - 2026-12-08
+
+### Behoben
+- Die Selbstprüfung in der Weboberfläche (Reiter „Test“) meldete PHP 7.4 noch als Fehler, weil sie PHP 8.2 verlangte. Sie verlangt jetzt wie die Installation mindestens PHP 7.4. Der Dienst selbst war nicht betroffen.
+
 ## [0.1.1] - 2026-11-12
 
 ### Geändert

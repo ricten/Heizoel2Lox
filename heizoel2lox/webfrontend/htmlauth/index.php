@@ -306,7 +306,7 @@ foreach ($quellen as $q => $mengen) {
         echo '<div class="lb-table-scroll"><table class="lb-table"><tr><th>Prüfung</th><th>Ergebnis</th><th>Details</th></tr>';
         $problem = HeizoelConfig::problem($hcfg);
         $zeile('Einstellungen', $problem === '', $problem === '' ? 'Postleitzahl ' . $hcfg['plz'] . ', Mengen ' . $hcfg['mengen'] . ' Liter, ' . count(HeizoelConfig::aktiveQuellen($hcfg)) . ' Quelle(n)' : $problem);
-        $zeile('PHP', PHP_VERSION_ID >= 80200 && function_exists('curl_init') && extension_loaded('openssl'), 'PHP ' . PHP_VERSION . ', curl ' . (function_exists('curl_init') ? 'vorhanden' : 'fehlt') . ', openssl ' . (extension_loaded('openssl') ? 'vorhanden' : 'fehlt'));
+        $zeile('PHP', PHP_VERSION_ID >= 70400 && function_exists('curl_init') && extension_loaded('openssl'), 'PHP ' . PHP_VERSION . ', curl ' . (function_exists('curl_init') ? 'vorhanden' : 'fehlt') . ', openssl ' . (extension_loaded('openssl') ? 'vorhanden' : 'fehlt'));
         if ($problem === '') {
             // eine echte Abfrage je Quelle (erste Menge); hoechstens alle 30 Sekunden, damit niemand die Portale mit dem Knopf belastet
             $liter = HeizoelConfig::mengenListe($hcfg['mengen'])[0];

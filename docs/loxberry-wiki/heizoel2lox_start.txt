@@ -170,5 +170,6 @@ Weitere Hinweise: [[https://github.com/ricten/Heizoel2Lox/blob/main/docs/wiki/Fe
 ===== 8. Changelog =====
 
 ^ Version ^ Änderung ^
+| 0.1.2 | Selbstprüfung in der Weboberfläche verlangt PHP 7.4 statt 8.2 |
 | 0.1.1 | Läuft auch mit PHP 7.4 (Debian 11/12); Installation verlangt mindestens PHP 7.4 (bisher 8.2) |
 | 0.1.0 | Erste Version (Beta): Preise von EsyOil und Heizöl24 (DE, AT) für bis zu sechs Mengen, bester Preis je Quelle und über alle Quellen, Befehle ''menge'' und ''abruf'' (ab Werk gesperrt, mit Quittung), PHP-Prüfung bei Installation und Update, automatische Updates, Weboberfläche im LoxBerry Design System |
