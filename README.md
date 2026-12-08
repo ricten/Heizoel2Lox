@@ -1,13 +1,13 @@
 # Heizoel2Lox – LoxBerry-Plugin
 <img src="docs/logo/heizoel2lox.png" alt="Heizoel2Lox Logo" width="128">
 
-**Version 0.1.1** · Benötigt LoxBerry 4 (PHP ≥ 7.4) · [Changelog](CHANGELOG.md)
+**Version 0.1.3** · Benötigt LoxBerry 4 (PHP ≥ 7.4) · [Changelog](CHANGELOG.md)
 
 Dokumentation: [docs/wiki/Home.md](docs/wiki/Home.md)
 
 Fragt die aktuellen **Heizölpreise** bei **EsyOil** (Vergleichsportal) und **Heizöl24** (Deutschland und Österreich) ab und veröffentlicht je Quelle und Menge den besten Preis je 100 Liter, den Gesamtpreis, Händler, Lieferfrist und Bewertung per MQTT am LoxBerry-Broker (→ MQTT-Gateway → Loxone). Dazu `bester/<menge>` über alle Quellen. Befehle aus Loxone (ab Werk gesperrt, mit Quittung): Preis für eine beliebige Menge und sofortiger Abruf. Ersetzt den ioBroker-Adapter `heizoel`.
 
-**Beta (0.1.0).** Die Abfragen sind mit den echten Portalen ausprobiert und die Auswertung gegen anonymisierte echte Antworten getestet. Beide Portale bieten **keine offizielle Schnittstelle**: das Plugin nutzt ihre öffentlichen Preisrechner. Sie können sich ändern oder Abfragen begrenzen; das Plugin meldet das dann als Fehler (`status/ok` = 0) und behält die letzten Preise. Das Plugin ist nicht von EsyOil oder Heizöl24, die Preise sind Angebote der Portale (brutto, in Euro), bestellt wird dort.
+**Beta (0.1.3).** Die Abfragen sind mit den echten Portalen ausprobiert und die Auswertung gegen anonymisierte echte Antworten getestet. Beide Portale bieten **keine offizielle Schnittstelle**: das Plugin nutzt ihre öffentlichen Preisrechner. Sie können sich ändern oder Abfragen begrenzen; das Plugin meldet das dann als Fehler (`status/ok` = 0) und behält die letzten Preise. Das Plugin ist nicht von EsyOil oder Heizöl24, die Preise sind Angebote der Portale (brutto, in Euro), bestellt wird dort.
 
 ## Installation
 1. `bash build.sh` → `heizoel2lox-<version>.zip` (oder ZIP von den Releases)

@@ -22,6 +22,7 @@ final class HeizoelSammler
     /** @var array<string,array{0:int,1:int}> naechste Wiederholung nach Fehler: [Zeitpunkt, Zahl der Fehlversuche] */
     private array $wiederholung = [];
     private int $naechsteRunde = 0;
+    private int $rundeBeginn = 0;           // Beginn der letzten Runde (Weboberflaeche wartet darauf)
     private float $frei = 0.0;
     private array $sent = [];
     private array $acks = [];
@@ -112,6 +113,7 @@ final class HeizoelSammler
             if ($now >= $this->naechsteRunde) {
                 $this->auftraege = $this->runde();
                 $this->naechsteRunde = $now + $this->intervallSek();
+                $this->rundeBeginn = $now;
                 $this->konfigGeaendert = false;
             } else {
                 foreach ($this->wiederholung as $key => [$wann]) {       // fehlgeschlagene Anfrage wiederholen
@@ -334,7 +336,8 @@ final class HeizoelSammler
     /**
      * Zustand fuer status.json, Healthcheck und die Weboberflaeche.
      * ok = alle bisher abgefragten Quellen/Mengen waren beim letzten Abruf in Ordnung (noch nicht abgefragte zaehlen nicht); ohne gueltige Einstellungen 0.
-     * @return array{ok:bool,error:string,quellen:array,naechster_abruf:int,dynamisch:?int}
+     * offen = Anfragen, die noch ausstehen (0 = keine Runde läuft); runde_beginn = Beginn der letzten Runde.
+     * @return array{ok:bool,error:string,quellen:array,naechster_abruf:int,dynamisch:?int,offen:int,runde_beginn:int}
      */
     public function status(int $now): array
     {
@@ -353,6 +356,6 @@ final class HeizoelSammler
         }
         $error = $problem !== '' ? $problem : ($fehler ? $fehler[0] : '');
         return ['ok' => $problem === '' && !$fehler, 'error' => $error, 'quellen' => $quellen,
-            'naechster_abruf' => $problem === '' ? $this->naechsteRunde : 0, 'dynamisch' => $this->dynamisch];
+            'naechster_abruf' => $problem === '' ? $this->naechsteRunde : 0, 'dynamisch' => $this->dynamisch, 'offen' => count($this->auftraege), 'runde_beginn' => $this->rundeBeginn];
     }
 }

@@ -47,7 +47,36 @@ $tab = $_GET['tab'] ?? 'einstellungen';
 if (!in_array($tab, ['einstellungen', 'mqtt', 'loxone', 'preise', 'test', 'logs'], true)) {
     $tab = 'einstellungen';
 }
-$meldungen = [];
+// Meldungen der letzten Aktion (nach der Weiterleitung aus der Sitzung)
+$meldungen = isset($_SESSION['hzl_meldungen']) && is_array($_SESSION['hzl_meldungen']) ? $_SESSION['hzl_meldungen'] : [];
+unset($_SESSION['hzl_meldungen']);
+
+/**
+ * Nach einer Aktion auf einen Reiter weiterleiten (Post/Redirect/Get): Neuladen zeigt dann den aktuellen Stand,
+ * statt das Formular noch einmal zu senden. Die Meldungen stehen bis zum nächsten Aufruf in der Sitzung.
+ */
+function weiterleiten(string $tab, array $meldungen): void
+{
+    $_SESSION['hzl_meldungen'] = $meldungen;
+    session_write_close();
+    header('Location: ?tab=' . rawurlencode($tab), true, 303);
+    echo '<!--WEITER:' . h($tab) . '-->';
+    exit;
+}
+
+/**
+ * Hat der Dienst seit $start eine ganze Abrufrunde beendet? Ja, wenn er die Anforderung abgeholt hat, die letzte Runde
+ * frühestens bei der Anforderung begonnen hat und keine Anfrage mehr aussteht.
+ */
+function abrufFertig(Paths $paths, int $start): bool
+{
+    clearstatcache();
+    if (is_file($paths->abrufFile())) {
+        return false;
+    }
+    $s = Util::jsonLoad($paths->statusFile());
+    return (int)($s['runde_beginn'] ?? 0) >= $start && (int)($s['offen'] ?? 1) === 0;
+}
 
 // ------------------------------------------------------------ Aktionen
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -56,6 +85,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         exit('Ungueltiges Formular-Token, Seite neu laden.');
     }
     $aktion = (string)($_POST['aktion'] ?? '');
+    $meldungen = [];
     if ($aktion === 'speichern') {
         $neu = HeizoelConfig::fromPost($hcfg, $_POST);
         if (Util::jsonSave($paths->config, $neu)) {
@@ -63,22 +93,34 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         } else {
             $meldungen[] = 'FEHLER: Einstellungen konnten nicht gespeichert werden.';
         }
-        $hcfg = $neu;
+        weiterleiten($tab, $meldungen);
     } elseif ($aktion === 'neustart') {
         exec(escapeshellarg(LBPBINDIR . '/stop.sh') . ' 2>&1');
         exec(escapeshellarg(LBPBINDIR . '/start.sh') . ' 2>&1');
-        $meldungen[] = 'Dienst neu gestartet.';
+        weiterleiten($tab, ['Dienst neu gestartet.']);
     } elseif ($aktion === 'abrufen') {
         $s = Util::jsonLoad($paths->statusFile());
-        if (isset($s['time']) && time() - (int)$s['time'] <= 10) {
-            if (@file_put_contents($paths->abrufFile(), (string)time()) !== false) {
-                $meldungen[] = 'Abruf angefordert. Die Preise erscheinen nach wenigen Sekunden unter „Preise“ (Seite neu laden).';
+        if (HeizoelConfig::problem($hcfg) !== '') {
+            $meldungen[] = 'FEHLER: ' . HeizoelConfig::problem($hcfg);
+        } elseif (isset($s['time']) && time() - (int)$s['time'] <= 10) {
+            $start = time();
+            if (@file_put_contents($paths->abrufFile(), (string)$start) !== false) {
+                // auf die Abrufrunde des Dienstes warten (eine Anfrage nach der anderen mit Pause, höchstens 30 s), dann die Preise zeigen
+                $bis = microtime(true) + 30;
+                $fertig = false;
+                while (!$fertig && microtime(true) < $bis) {
+                    usleep(500000);
+                    $fertig = abrufFertig($paths, $start);
+                }
+                $meldungen[] = $fertig ? 'Abruf ausgeführt, die Preise sind aktuell.'
+                    : 'Abruf läuft noch (eine Anfrage nach der anderen mit Pause). Die Preise erscheinen in Kürze (Seite neu laden).';
             } else {
                 $meldungen[] = 'FEHLER: Der Abruf konnte nicht angefordert werden.';
             }
         } else {
             $meldungen[] = 'FEHLER: Der Dienst läuft nicht. Er wird vom Wächter spätestens nach einer Minute gestartet; „Dienst neu starten“ geht auch sofort.';
         }
+        weiterleiten('preise', $meldungen);
     }
 }
 

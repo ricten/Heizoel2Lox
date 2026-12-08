@@ -2,6 +2,15 @@
 
 Alle Änderungen an diesem Plugin. Schema: MAJOR.MINOR.PATCH.
 
+## [0.1.3] - 2026-12-08
+
+### Behoben
+- „Jetzt abrufen“ (Reiter Preise und Test): Die Seite bat darum, sie neu zu laden, aber Neuladen schickte das Formular noch einmal ab, und im Reiter Test gab es keine Preise zu sehen. Jetzt wartet die Seite, bis der Dienst die ganze Abrufrunde beendet hat (höchstens 30 s, die Anfragen laufen nacheinander mit Pause), und zeigt danach den Reiter Preise. Sind die Einstellungen unvollständig, meldet sie das sofort.
+- Nach „Speichern“, „Jetzt abrufen“ und „Dienst neu starten“ leitet die Seite weiter (Post/Redirect/Get): Neuladen zeigt den aktuellen Stand, statt das Formular erneut zu senden.
+
+### Geändert
+- `status.json` des Dienstes enthält zusätzlich `offen` (ausstehende Anfragen) und `runde_beginn` (Beginn der letzten Abrufrunde), damit die Weboberfläche auf das Ende der Runde warten kann. Die MQTT-Topics bleiben gleich.
+
 ## [0.1.2] - 2026-12-08
 
 ### Behoben

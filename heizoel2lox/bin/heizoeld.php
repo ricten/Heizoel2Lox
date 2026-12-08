@@ -115,7 +115,7 @@ $lastStatusTopics = 0;
 $lastPublish = 0;
 $lastStatus = 0;
 $ok = 0;
-$state = ['ok' => true, 'error' => '', 'quellen' => [], 'naechster_abruf' => 0, 'dynamisch' => null];
+$state = ['ok' => true, 'error' => '', 'quellen' => [], 'naechster_abruf' => 0, 'dynamisch' => null, 'offen' => 0, 'runde_beginn' => 0];
 $started = time();
 $log->info('Heizoel-Dienst ' . AppVersion::CURRENT . ' gestartet (PID ' . getmypid() . ')');
 
@@ -226,7 +226,7 @@ while ($running) {
                 'ok' => $ok, 'zaehler' => $zaehler, 'ts' => $lastStatusTopics,
                 'mqtt' => $mqttOk ? 1 : 0, 'mqtt_error' => $mqttErr, 'mqtt_seit' => $mqttSince,
                 'fehler' => $state['error'], 'quellen' => $state['quellen'], 'naechster_abruf' => $state['naechster_abruf'],
-                'dynamisch' => $state['dynamisch'], 'version' => AppVersion::CURRENT,
+                'dynamisch' => $state['dynamisch'], 'offen' => $state['offen'], 'runde_beginn' => $state['runde_beginn'], 'version' => AppVersion::CURRENT,
             ]);
         }
     } catch (Throwable $e) {

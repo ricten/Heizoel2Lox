@@ -32,9 +32,9 @@ Mit eigenem Broker erreichen die Werte den Miniserver nur, wenn das MQTT-Gateway
 
 | Seite | Wirkung |
 |---|---|
-| Preise | Die zehn günstigsten Angebote je Quelle und Menge (Händler, € je 100 l, Gesamtpreis, Lieferfrist, Bewertung) vom laufenden Dienst; „Jetzt abrufen“ stößt einen Abruf an |
+| Preise | Die zehn günstigsten Angebote je Quelle und Menge (Händler, € je 100 l, Gesamtpreis, Lieferfrist, Bewertung) vom laufenden Dienst; „Jetzt abrufen“ stößt einen Abruf an, wartet bis zum Ende der Runde (höchstens 30 s) und zeigt dann die neuen Preise |
 | Test → Selbstprüfung | Einstellungen, PHP (Version, curl, openssl), je aktiver Quelle eine echte Abfrage (erste Menge, höchstens alle 30 Sekunden), Broker, Gateway-Abo, Dienst |
-| Test → Jetzt abrufen (Dienst) | Wie „Jetzt abrufen“ unter Preise |
+| Test → Jetzt abrufen (Dienst) | Wie „Jetzt abrufen“ unter Preise, danach zeigt die Seite den Reiter Preise |
 | Test → Dienst neu starten | Beendet und startet den Dienst |
 | Logdateien | Die letzten Zeilen der Logdatei |
 

@@ -221,6 +221,7 @@ if ($curlOk) {
     $s = $stat();
     check('status.json: laeuft, ok, Quellen mit Angeboten, Version', [$s['service'] ?? '', $s['ok'] ?? null, $s['quellen']['esyoil']['3000l']['anzahl'] ?? null, $s['quellen']['heizoel24_de']['1000l']['ok'] ?? null,
         $s['quellen']['esyoil']['3000l']['angebote'][0]['preis_100l'] ?? null, $s['version'] ?? ''], ['running', 1, 6, true, 163.99, AppVersion::CURRENT]);
+    check('status.json: Runde beendet (offen 0), Beginn der Runde fuer die Weboberflaeche', waitFor(fn() => ($stat()['offen'] ?? null) === 0 && ($stat()['runde_beginn'] ?? 0) > time() - 120, 10), true);
     check('Log: Abruf mit bestem Preis, ohne Zugangsdaten', [str_contains($bl(), 'esyoil 3000l: 6 Angebote, bester Preis 163.99 Euro je 100 Liter'), str_contains($bl(), 'brokerpasswort77')], [true, false]);
 
     // nur Aenderungen
@@ -420,12 +421,37 @@ $schreibeStatus(['time' => time() - 120]);
 check('UI Preise: Dienst laeuft nicht = Hinweis', str_contains($o, 'Der Dienst läuft nicht'), true);
 $schreibeStatus();
 @unlink("$uiDir/dev/run/abruf.flag");
+$t0 = microtime(true);
 [$o, $e] = $uiPost('abrufen');
-check('UI: Abruf anfordern legt die Flag-Datei fuer den Dienst an', [$bad($o, $e), file_exists("$uiDir/dev/run/abruf.flag"), str_contains($o, 'Abruf angefordert')], [false, true, true]);
+$dauerAbruf = microtime(true) - $t0;
+check('UI: Abruf ohne Antwort des Dienstes: Flag-Datei, wartet hoechstens 30 s, leitet zum Reiter Preise weiter', [$bad($o, $e), file_exists("$uiDir/dev/run/abruf.flag"), $dauerAbruf > 29 && $dauerAbruf < 35, trim($o)],
+    [false, true, true, '<!--WEITER:preise-->']);
+[$o] = $uiPage('preise', ['STUB_SITZUNG' => '1']);
+check('UI: nach der Weiterleitung die Meldung "laeuft noch", beim Neuladen nicht mehr', [str_contains($o, 'Abruf läuft noch'), str_contains($uiPage('preise', ['STUB_SITZUNG' => '1'])[0], 'Abruf läuft noch')], [true, false]);
+@unlink("$uiDir/dev/run/abruf.flag");
+$schreibeStatus();                     // nach 30 s Warten ist der Status sonst zu alt („Dienst läuft nicht“)
+$dienst = startProc([$php, __DIR__ . '/fake_dienst.php', "$uiDir/dev/run/abruf.flag", "$uiDir/dev/run/status.json"]);
+$t0 = microtime(true);
+[$o, $e] = $uiPost('abrufen', 'preise');
+$dauerAbruf = microtime(true) - $t0;
+stopProc($dienst);
+[$o2] = $uiPage('preise', ['STUB_SITZUNG' => '1']);
+check('UI: Abruf, den der Dienst ausfuehrt: wartet das Ende der neuen Runde ab (nicht den alten Stand), Meldung "Preise sind aktuell"', [$bad($o, $e), trim($o), str_contains($o2, 'Abruf ausgeführt, die Preise sind aktuell.'), file_exists("$uiDir/dev/run/abruf.flag"), $dauerAbruf > 2 && $dauerAbruf < 10],
+    [false, '<!--WEITER:preise-->', true, false, true]);
 $schreibeStatus(['time' => time() - 120]);
 @unlink("$uiDir/dev/run/abruf.flag");
 [$o] = $uiPost('abrufen');
-check('UI: Abruf anfordern ohne laufenden Dienst = Fehlermeldung, keine Flag-Datei', [file_exists("$uiDir/dev/run/abruf.flag"), str_contains($o, 'Der Dienst läuft nicht')], [false, true]);
+[$o2] = $uiPage('preise', ['STUB_SITZUNG' => '1']);
+check('UI: Abruf anfordern ohne laufenden Dienst = Fehlermeldung, keine Flag-Datei', [file_exists("$uiDir/dev/run/abruf.flag"), trim($o), str_contains($o2, 'Der Dienst läuft nicht. Er wird vom Wächter')], [false, '<!--WEITER:preise-->', true]);
+$schreibeStatus();
+Util::jsonSave("$uiDir/dev/heizoel.json", ['plz' => ''] + $uiConf);
+[$o] = $uiPost('abrufen');
+[$o2] = $uiPage('preise', ['STUB_SITZUNG' => '1']);
+check('UI: Abruf mit unvollstaendigen Einstellungen = Fehlermeldung, keine Flag-Datei', [file_exists("$uiDir/dev/run/abruf.flag"), str_contains($o2, 'FEHLER') && str_contains($o2, 'Postleitzahl')], [false, true]);
+[$o] = $uiPost('speichern', 'einstellungen');
+[$o2] = $uiPage('einstellungen', ['STUB_SITZUNG' => '1']);
+check('UI: Speichern leitet zum selben Reiter weiter und meldet es dort', [trim($o), str_contains($o2, 'Einstellungen gespeichert.')], ['<!--WEITER:einstellungen-->', true]);
+Util::jsonSave("$uiDir/dev/heizoel.json", $uiConf);
 [$o] = $uiPage('logs');
 check('UI logs: zeigt die Logdatei', str_contains($o, 'Testzeile'), true);
 $schreibeStatus();

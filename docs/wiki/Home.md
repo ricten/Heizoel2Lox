@@ -4,7 +4,7 @@
 
 **Heizoel2Lox** ist ein LoxBerry-Plugin, das die aktuellen **Heizölpreise** bei **EsyOil** und **Heizöl24** abfragt und die Werte an den MQTT-Broker des LoxBerry veröffentlicht. Über das LoxBerry-MQTT-Gateway gelangen sie als virtuelle Eingänge in den Loxone Miniserver, etwa für eine Anzeige „Heizöl jetzt günstig?“ oder eine Erinnerung zum Nachbestellen. Es ersetzt den ioBroker-Adapter `heizoel`.
 
-> **Stand: Beta (0.1.2).** Die Abfragen sind mit den echten Portalen ausprobiert. Beide Portale haben **keine offizielle Schnittstelle**: das Plugin nutzt ihre öffentlichen Preisrechner. Sie können sich ändern oder Abfragen begrenzen; das Plugin meldet das als Fehler und behält die letzten Preise. Rückmeldungen sind willkommen.
+> **Stand: Beta (0.1.3).** Die Abfragen sind mit den echten Portalen ausprobiert. Beide Portale haben **keine offizielle Schnittstelle**: das Plugin nutzt ihre öffentlichen Preisrechner. Sie können sich ändern oder Abfragen begrenzen; das Plugin meldet das als Fehler und behält die letzten Preise. Rückmeldungen sind willkommen.
 
 ## Was kann das Plugin?
 

@@ -5,7 +5,7 @@
 ^ Autor | Rico Tengler |
 ^ Logo | {{:plugins:heizoel2lox:heizoel2lox.png?64|Heizoel2Lox}} |
 ^ Status | BETA |
-^ Version | 0.1.2 |
+^ Version | 0.1.3 |
 ^ Min. LB Version | 4.0.0.0 |
 ^ Release Download | https://github.com/ricten/Heizoel2Lox/releases/latest/download/heizoel2lox.zip |
 ^ Pre-Release Download | - |
@@ -89,7 +89,7 @@ Mit eigenem Broker erreichen die Werte den Miniserver nur, wenn das MQTT-Gateway
 ==== 3.3 Preise, Test und Logdateien ====
 
 ^ Seite ^ Wirkung ^
-| Preise | Die zehn günstigsten Angebote je Quelle und Menge (Händler, € je 100 l, Gesamtpreis, Lieferfrist, Bewertung); „Jetzt abrufen“ stößt einen Abruf an |
+| Preise | Die zehn günstigsten Angebote je Quelle und Menge (Händler, € je 100 l, Gesamtpreis, Lieferfrist, Bewertung); „Jetzt abrufen“ stößt einen Abruf an und zeigt danach die neuen Preise |
 | Test → Selbstprüfung | Einstellungen, PHP, je aktiver Quelle eine echte Abfrage (höchstens alle 30 Sekunden), Broker, Gateway-Abo, Dienst |
 | Test → Dienst neu starten | Beendet und startet den Dienst |
 | Logdateien | Die letzten Zeilen der Logdatei |
@@ -170,6 +170,7 @@ Weitere Hinweise: [[https://github.com/ricten/Heizoel2Lox/blob/main/docs/wiki/Fe
 ===== 8. Changelog =====
 
 ^ Version ^ Änderung ^
+| 0.1.3 | „Jetzt abrufen“ wartet das Ende der Abrufrunde ab und zeigt danach die Preise; Neuladen der Seite nach Speichern oder Abrufen sendet das Formular nicht noch einmal |
 | 0.1.2 | Selbstprüfung in der Weboberfläche verlangt PHP 7.4 statt 8.2 |
 | 0.1.1 | Läuft auch mit PHP 7.4 (Debian 11/12); Installation verlangt mindestens PHP 7.4 (bisher 8.2) |
 | 0.1.0 | Erste Version (Beta): Preise von EsyOil und Heizöl24 (DE, AT) für bis zu sechs Mengen, bester Preis je Quelle und über alle Quellen, Befehle ''menge'' und ''abruf'' (ab Werk gesperrt, mit Quittung), PHP-Prüfung bei Installation und Update, automatische Updates, Weboberfläche im LoxBerry Design System |
